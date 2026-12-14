@@ -1,0 +1,32 @@
+
+name: Full tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  full-tests:
+    name: Full tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDM
+        run: pip install pdm
+
+      - name: Install dependencies
+        working-directory: backend
+        run: pdm install -G test
+
+      - name: Run all tests
+        working-directory: backend
+        run: pdm run pytest tests/ -v
